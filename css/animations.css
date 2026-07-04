@@ -1,0 +1,189 @@
+/* ============================================================
+   APEXSHIELD ROOFING — CSS ANIMATIONS & KEYFRAMES
+   ============================================================ */
+
+/* ─── GLOBAL ENTRANCE ANIMATIONS ────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TRUST BADGE SHIMMER ────────────────────────────────── */
+@keyframes badgeShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.trust-logo-badge.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.06) 25%,
+    rgba(255,255,255,0.14) 50%,
+    rgba(255,255,255,0.06) 75%
+  );
+  background-size: 200% auto;
+  animation: badgeShimmer 3s linear infinite;
+}
+
+/* ─── FLOATING ELEMENTS ──────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+/* ─── GLOW PULSE ─────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198,40,40,0.4); }
+  50%       { box-shadow: 0 0 0 16px rgba(198,40,40,0); }
+}
+.glow-cta { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* ─── MAGNETIC BUTTON (handled by JS, CSS fallback) ─────── */
+.magnetic { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ─── GRADIENT BORDER ANIMATION ──────────────────────────── */
+@keyframes rotateBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-border {
+  position: relative;
+}
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(270deg, var(--red), var(--navy-light), var(--red));
+  background-size: 400% 400%;
+  animation: rotateBorder 4s ease infinite;
+  z-index: -1;
+}
+
+/* ─── COUNTER FLICKER ────────────────────────────────────── */
+@keyframes counterFlicker {
+  0%, 100% { opacity: 1; }
+  10% { opacity: 0.8; }
+  20% { opacity: 1; }
+}
+.counting { animation: counterFlicker 0.1s linear; }
+
+/* ─── SKELETON LOADING ───────────────────────────────────── */
+@keyframes skeleton {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% auto;
+  animation: skeleton 1.5s linear infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ─── NOTIFICATION BELL ──────────────────────────────────── */
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(15deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  75% { transform: rotate(5deg); }
+  90% { transform: rotate(-3deg); }
+}
+
+/* ─── CHECK MARK DRAW ────────────────────────────────────── */
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ─── REVEAL TRANSITIONS (used with GSAP classes) ─────────── */
+.gsap-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+.gsap-fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  will-change: transform, opacity;
+}
+.gsap-fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  will-change: transform, opacity;
+}
+.gsap-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  will-change: transform, opacity;
+}
+.gsap-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── CHAT BUBBLE ────────────────────────────────────────── */
+#live-chat-bubble {
+  position: fixed;
+  bottom: var(--space-8);
+  left: var(--space-8);
+  z-index: var(--z-overlay);
+  width: 56px;
+  height: 56px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xl);
+  cursor: pointer;
+  transition: var(--transition-base);
+  animation: float 4s ease-in-out infinite;
+}
+#live-chat-bubble:hover {
+  background: var(--navy-light);
+  transform: translateY(-4px) scale(1.1);
+}
+#live-chat-bubble svg { color: var(--white); }
+.chat-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--success);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+}
+
+/* ─── PAGE TRANSITION OVERLAY ────────────────────────────── */
+#page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  z-index: 9999;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}

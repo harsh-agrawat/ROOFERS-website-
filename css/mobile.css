@@ -1,0 +1,172 @@
+/* ============================================================
+   APEXSHIELD ROOFING — MOBILE RESPONSIVE STYLES
+   Mobile-First overrides for tablet and mobile breakpoints
+   ============================================================ */
+
+/* ─── TABLET: ≤1024px ────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .header-nav { display: none; }
+  .hamburger { display: flex; }
+  .mobile-nav { display: flex; }
+  #floating-call { display: none; }
+  #mobile-cta-bar { display: flex; }
+
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .materials-grid { grid-template-columns: repeat(3, 1fr); }
+  .trust-bar-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .why-us-layout { grid-template-columns: 1fr; }
+  .why-us-visual { order: -1; }
+  .why-us-img-frame img { height: 350px; }
+
+  .financing-layout { grid-template-columns: 1fr; }
+  .form-layout { grid-template-columns: 1fr; }
+  .faq-layout { grid-template-columns: 1fr; }
+  .area-layout { grid-template-columns: 1fr; }
+  .ba-layout { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+
+  .hide-tablet { display: none; }
+  
+  #sticky-sidebar { display: none; }
+
+  /* Add padding for mobile bottom bar */
+  body { padding-bottom: 80px; }
+}
+
+/* ─── MOBILE: ≤768px ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .container { padding: 0 var(--space-4); }
+  .section { padding: var(--space-16) 0; }
+  .section-lg { padding: var(--space-20) 0; }
+
+  .section-heading { font-size: var(--text-3xl); }
+
+  /* Hero */
+  .hero-headline { font-size: clamp(2rem, 9vw, 3rem); }
+  .hero-subheadline { font-size: var(--text-base); }
+  .hero-trust-bar { gap: var(--space-2); }
+  .hero-trust-bar .trust-badge {
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+  }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+
+  /* Trust bar */
+  .trust-bar-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .stat-number { font-size: var(--text-5xl); }
+
+  /* Services */
+  .services-grid { grid-template-columns: 1fr; }
+
+  /* Benefits */
+  .benefits-grid { grid-template-columns: 1fr; }
+
+  /* Reviews */
+  .hide-mobile { display: none; }
+  .reviews-header { flex-direction: column; align-items: flex-start; }
+
+  /* Materials */
+  .materials-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Quiz */
+  .quiz-options { grid-template-columns: 1fr; }
+  .quiz-container { padding: var(--space-6); }
+
+  /* Form */
+  .form-wrapper { padding: var(--space-6); }
+
+  /* FAQ */
+  .faq-question { font-size: var(--text-sm); padding: var(--space-4); }
+
+  /* Final CTA */
+  .final-cta-content h2 { font-size: var(--text-4xl); }
+  .final-guarantees { flex-direction: column; align-items: center; gap: var(--space-4); }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal-links { justify-content: center; }
+
+  /* Timeline */
+  .timeline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .timeline::before { display: none; }
+  .timeline-progress-line { display: none; }
+  .timeline-step {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-4);
+    flex: none;
+    width: 100%;
+    padding: 0;
+  }
+  .timeline-node { margin-bottom: 0; flex-shrink: 0; }
+
+  /* Before after */
+  .ba-img, .ba-after img { height: 260px; }
+
+  /* Buttons */
+  .btn-xl { padding: var(--space-5) var(--space-8); font-size: var(--text-base); }
+
+  /* Trust logos */
+  .trust-bar-logos { gap: var(--space-4); }
+  .trust-logo-badge { font-size: var(--text-xs); padding: var(--space-2) var(--space-4); }
+
+  /* Exit popup */
+  .exit-popup-inner { padding: var(--space-8) var(--space-6); }
+}
+
+/* ─── SMALL MOBILE: ≤480px ───────────────────────────────── */
+@media (max-width: 480px) {
+  .materials-grid { grid-template-columns: 1fr; }
+  .hero-trust-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .trust-bar-grid { grid-template-columns: 1fr; }
+  .city-chips { gap: var(--space-1); }
+  .city-chip { font-size: var(--text-xs); padding: var(--space-1) var(--space-3); }
+  .final-cta-buttons { flex-direction: column; align-items: center; }
+  .final-cta-buttons .btn { width: 100%; }
+}
+
+/* ─── LARGE DESKTOP: ≥1400px ─────────────────────────────── */
+@media (min-width: 1400px) {
+  .services-grid { grid-template-columns: repeat(4, 1fr); }
+  .hero-headline { font-size: var(--text-8xl); }
+}
+
+/* ─── REDUCED MOTION ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gsap-fade-up, .gsap-fade-left, .gsap-fade-right, .gsap-scale {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── PRINT STYLES ───────────────────────────────────────── */
+@media print {
+  #site-header, #storm-banner, #floating-call, #mobile-cta-bar,
+  #exit-popup, #sticky-sidebar, #live-chat-bubble, #scroll-progress {
+    display: none !important;
+  }
+  body { padding: 0; color: #000; }
+  .btn-primary { background: #000; }
+}
